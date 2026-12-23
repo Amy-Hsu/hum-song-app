@@ -1,6 +1,6 @@
 // Hum Song: keeps a copy of the app on the device, so it opens and works without internet.
-// build-locked.sh replaces b6cdaaec50cd on every build, so phones and tablets pick up the new files after an update.
-const CACHE = 'hum-song-b6cdaaec50cd';
+// build-locked.sh replaces feb2c58cb5de on every build, so phones and tablets pick up the new files after an update.
+const CACHE = 'hum-song-feb2c58cb5de';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
