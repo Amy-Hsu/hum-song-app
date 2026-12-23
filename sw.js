@@ -1,6 +1,6 @@
 // Hum Song: keeps a copy of the app on the device, so it opens and works without internet.
-// build-locked.sh replaces 6ca4cab23c22 on every build, so phones and tablets pick up the new files after an update.
-const CACHE = 'hum-song-6ca4cab23c22';
+// build-locked.sh replaces 2e5f233bfff7 on every build, so phones and tablets pick up the new files after an update.
+const CACHE = 'hum-song-2e5f233bfff7';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -21,6 +21,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;      // fonts and anything else from other sites go straight to the network
+  if (/\/build\.txt$/.test(url.pathname)) return;         // "is there a newer version?" is only ever asked of the network
   if (req.mode === 'navigate') {
     // The page itself: ask the network first, so an update shows on the very next open.
     // With no internet (or a very slow one) the saved copy opens instead.
